@@ -17,6 +17,7 @@
     "three": "^0.188.0"
   },
   "devDependencies": {
+    "@playwright/cli": "^0.1.27",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
