@@ -342,6 +342,110 @@
   color: #d8c8ee;
 }
 
+.contact__socials {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  width: 100%;
+  max-inline-size: 32rem;
+  margin-top: 0.25rem;
+}
+
+.contact__social {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-visual);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.contact__social:hover {
+  border-color: var(--line-strong);
+  background: var(--surface);
+}
+
+.contact__social-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  transition: border-color 180ms ease;
+}
+
+.contact__social:hover .contact__social-icon {
+  border-color: var(--line-strong);
+}
+
+.contact__social-icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.contact__social-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.contact__social-label {
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.contact__social-handle {
+  overflow: hidden;
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contact__social .icon-external {
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  color: var(--muted);
+  transition:
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.contact__social:hover .icon-external {
+  color: var(--ink);
+  transform: translate(1px, -1px);
+}
+
+.site[data-act="vapor"] .contact__social {
+  background: rgba(26, 11, 46, 0.35);
+}
+
+.site[data-act="vapor"] .contact__social:hover {
+  border-color: rgba(62, 230, 224, 0.55);
+  background: rgba(62, 230, 224, 0.08);
+}
+
+.site[data-act="vapor"] .contact__social:hover .contact__social-icon,
+.site[data-act="vapor"] .contact__social:hover .icon-external {
+  border-color: rgba(62, 230, 224, 0.55);
+  color: var(--vapor-cyan);
+}
+
 .contact__actions {
   display: flex;
   flex-direction: column;
@@ -428,7 +532,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .contact__top {
+  .contact__top,
+  .contact__social,
+  .contact__social-icon,
+  .contact__social .icon-external {
     transition-duration: 0.01ms !important;
   }
 }

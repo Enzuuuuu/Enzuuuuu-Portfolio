@@ -1,12 +1,36 @@
 export const profile = {
-  name: "Enzo",
+  name: "Enzo Wanderley Tomazoni",
   wordmark: "enzo",
   role: "Desenvolvedor front-end",
   lead: "Portfólio de interfaces digitais. Ferramentas que uso, notas de processo e uma parede que não deveria ser tocada.",
   primaryAction: "Falar comigo",
   primaryHref: "#contato",
+  githubUser: "Enzuuuuu",
   github: "https://github.com/Enzuuuuu",
+  linkedin: "https://www.linkedin.com/in/enzo-wanderley-tomazoni-1429b6399",
+  instagram: "https://www.instagram.com/enzuu.dev/",
 } as const;
+
+export const socialLinks = [
+  {
+    label: "LinkedIn",
+    handle: "/in/enzo-wanderley-tomazoni",
+    href: profile.linkedin,
+    icon: "linkedin",
+  },
+  {
+    label: "Instagram",
+    handle: "@enzuu.dev",
+    href: profile.instagram,
+    icon: "instagram",
+  },
+  {
+    label: "GitHub",
+    handle: `@${profile.githubUser}`,
+    href: profile.github,
+    icon: "github",
+  },
+] as const;
 
 export const navItems = [
   { label: "Trabalho", href: "#trabalho" },
@@ -14,6 +38,26 @@ export const navItems = [
   { label: "Stack", href: "#stack" },
   { label: "Contato", href: "#contato" },
 ] as const;
+
+export const cleanNavItems = [
+  { label: "Trabalho", href: "#trabalho" },
+  { label: "Curso", href: "#curso" },
+  { label: "GitHub", href: "#github" },
+  { label: "Stack", href: "#stack" },
+  { label: "Contato", href: "#contato" },
+] as const;
+
+export const course = {
+  name: "Engenharia de Software",
+  degree: "Bacharelado",
+  school: "IFPB · Campus João Pessoa",
+  totalPeriods: 8,
+  completedPeriods: 3,
+  currentPeriod: 4,
+  currentTerm: "2026.2",
+  startTerm: "2025.1",
+  endTerm: "2028.2",
+} as const;
 
 export const stackGroups = [
   {
