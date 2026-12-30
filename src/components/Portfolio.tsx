@@ -14,6 +14,7 @@ import {
 import BrokenWall from "./BrokenWall";
 import CssSphere from "./CssSphere";
 import GitHubBoard from "./GitHubBoard";
+import { SHATTER_PHASE_MS, type ShatterPhase, type ShatterRect } from "./wallFracture";
 import {
   cleanNavItems,
   course,
@@ -42,6 +43,13 @@ const loadNeoStage = () => import("./NeoStage");
 const NeoStage = dynamic(loadNeoStage, {
   ssr: false,
   loading: () => <CssSphere />,
+});
+
+const loadWallShatterScene = () => import("./WallShatterScene");
+
+const WallShatterScene = dynamic(loadWallShatterScene, {
+  ssr: false,
+  loading: () => null,
 });
 
 function hasWebGL() {
@@ -863,26 +871,10 @@ function SiteFooter() {
   );
 }
 
-type ShatterPhase = "flight" | "tremble" | "flash" | "reveal";
-
-type ShatterRect = {
-  top: number;
-  left: number;
-  width: number;
-  height: number;
-  right: number;
-  bottom: number;
-};
-
 type ShatterState = {
   rect: ShatterRect;
   phase: ShatterPhase;
 };
-
-const SHATTER_FLIGHT_MS = 1100;
-const SHATTER_TREMBLE_MS = 650;
-const SHATTER_FLASH_MS = 800;
-const SHATTER_REVEAL_MS = 820;
 
 function createRandom(seed: number) {
   let value = seed;
@@ -1052,7 +1044,9 @@ function WallShatter({
   label: string;
   hint: string;
 }) {
+  const [sceneReady, setSceneReady] = useState(false);
   const showScene = phase !== "reveal";
+  const useScene = Boolean(environment?.webgl && !environment.reduceMotion);
 
   return (
     <div className="wall-shatter" data-phase={phase} aria-hidden="true">
@@ -1061,6 +1055,7 @@ function WallShatter({
           className="wall-shatter__preview"
           style={{
             clipPath: `inset(${rect.top}px ${rect.right}px ${rect.bottom}px ${rect.left}px)`,
+            visibility: useScene && !sceneReady ? "hidden" : undefined,
           }}
         >
           <div className="site wall-shatter__theme" data-act="vapor" inert>
@@ -1070,7 +1065,17 @@ function WallShatter({
         </div>
       ) : null}
 
-      {showScene ? (
+      {showScene && useScene ? (
+        <WallShatterScene
+          rect={rect}
+          phase={phase}
+          label={label}
+          hint={hint}
+          onReady={() => setSceneReady(true)}
+        />
+      ) : null}
+
+      {showScene && !useScene ? (
         <div
           className="wall-shatter__pieces"
           style={{
@@ -1135,6 +1140,7 @@ export default function Portfolio() {
   const pendingFocus = useRef<FocusTarget>(null);
   const hasMounted = useRef(false);
   const prefetched = useRef(false);
+  const prefetchedShatter = useRef(false);
   const timers = useRef<number[]>([]);
   const shatterAbort = useRef<AbortController | null>(null);
 
@@ -1233,16 +1239,16 @@ export default function Portfolio() {
     root.style.overflow = "hidden";
 
     try {
-      await wait(SHATTER_FLIGHT_MS, signal);
+      await wait(SHATTER_PHASE_MS.flight, signal);
       setShatter({ rect, phase: "tremble" });
-      await wait(SHATTER_TREMBLE_MS, signal);
+      await wait(SHATTER_PHASE_MS.tremble, signal);
       setShatter({ rect, phase: "flash" });
-      await wait(SHATTER_FLASH_MS, signal);
+      await wait(SHATTER_PHASE_MS.flash, signal);
       pendingFocus.current = "vapor";
       setAct("vapor");
       setStage(0);
       setShatter({ rect, phase: "reveal" });
-      await wait(SHATTER_REVEAL_MS, signal);
+      await wait(SHATTER_PHASE_MS.reveal, signal);
       setShatter(null);
     } catch {
       return;
@@ -1265,6 +1271,17 @@ export default function Portfolio() {
       prefetched.current = true;
       void loadNeoStage().catch(() => {
         prefetched.current = false;
+      });
+    }
+
+    if (
+      environment?.webgl &&
+      !environment.reduceMotion &&
+      !prefetchedShatter.current
+    ) {
+      prefetchedShatter.current = true;
+      void loadWallShatterScene().catch(() => {
+        prefetchedShatter.current = false;
       });
     }
 
@@ -1304,6 +1321,8 @@ export default function Portfolio() {
       height: box.height,
       right: Math.max(viewportWidth - box.right, 0),
       bottom: Math.max(viewportHeight - box.bottom, 0),
+      viewportWidth,
+      viewportHeight,
     });
   };
 

@@ -1372,6 +1372,20 @@ svg {
   visibility: hidden;
 }
 
+.wall-shatter__scene {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wall-shatter__scene canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
 .wall-shatter__pieces {
   position: absolute;
   z-index: 2;
