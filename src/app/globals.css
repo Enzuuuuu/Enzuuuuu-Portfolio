@@ -587,8 +587,8 @@ svg {
   --hole-x: 50%;
   --hole-y: 35%;
   --sculpture-x: 50%;
-  --sculpture-y: 36%;
-  --sculpture-size: clamp(14rem, 26vw, 26rem);
+  --sculpture-y: 37%;
+  --sculpture-size: clamp(19rem, 36vw, 38rem);
   position: relative;
   display: flex;
   align-items: flex-end;
@@ -620,7 +620,6 @@ svg {
 .neo-stage {
   position: absolute;
   inset: 0;
-  z-index: 0;
   overflow: hidden;
   background: linear-gradient(
     180deg,
@@ -729,7 +728,7 @@ svg {
   position: absolute;
   top: var(--sculpture-y);
   left: var(--sculpture-x);
-  z-index: 4;
+  z-index: 7;
   width: var(--sculpture-size);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
@@ -744,6 +743,12 @@ svg {
   display: block;
   width: 100% !important;
   height: 100% !important;
+  cursor: grab;
+  touch-action: none;
+}
+
+.sculpture canvas:active {
+  cursor: grabbing;
 }
 
 .css-sphere {
@@ -811,6 +816,11 @@ svg {
   position: relative;
   z-index: 6;
   width: 100%;
+  pointer-events: none;
+}
+
+.neo-hero__shell a {
+  pointer-events: auto;
 }
 
 .hero--neo .hero__copy {

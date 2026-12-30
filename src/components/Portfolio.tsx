@@ -424,7 +424,7 @@ function NeoHero({
           type="button"
           className="stage-toggle"
           onClick={() => setUserPaused((value) => !value)}
-          aria-label={userPaused ? "Retomar rotação da esfera" : "Pausar rotação da esfera"}
+          aria-label={userPaused ? "Retomar rotação da escultura" : "Pausar rotação da escultura"}
         >
           {userPaused ? (
             <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">
@@ -436,7 +436,7 @@ function NeoHero({
               <rect x="7.2" y="1.2" width="2.8" height="9.6" rx="0.8" />
             </svg>
           )}
-          <span>{userPaused ? "Retomar esfera" : "Pausar esfera"}</span>
+          <span>{userPaused ? "Retomar escultura" : "Pausar escultura"}</span>
         </button>
       ) : null}
     </section>
